@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>審查面交資訊</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
+        .box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
+        .info-item { margin-bottom: 15px; font-size: 1.1em; }
+        .info-item strong { color: #333; display: inline-block; width: 120px; }
+        .back { display: block; text-align: center; margin-top: 20px; color: #007bff; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2 style="color: #17a2b8; text-align: center;">同學的面交預約單</h2>
+        <hr>
+        <div class="info-item"><strong>對應商品:</strong> <span th:text="${item.title}"></span></div>
+        <div class="info-item"><strong>買家學號:</strong> <span th:text="${order.buyerId}"></span></div>
+        <div class="info-item"><strong>約定時間:</strong> <span th:text="${order.meetupTime}" style="color: #007bff; font-weight: bold;"></span></div>
+        <div class="info-item"><strong>約定地點:</strong> <span th:text="${order.meetupPlace}" style="color: #007bff; font-weight: bold;"></span></div>
+        <hr>
+        <a href="/myshop" class="back">返回我的商品清單</a>
+    </div>
+
+</body>
+</html>

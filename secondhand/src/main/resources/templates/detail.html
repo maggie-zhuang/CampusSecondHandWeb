@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品詳情與購買</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
+        .box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+        .price { color: #dc3545; font-size: 1.5em; font-weight: bold; margin: 15px 0; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #555; }
+        .form-group input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 4px; }
+        .btn { padding: 12px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 1.1em; font-weight: bold; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-fav { background: #ffc107; color: #333; margin-bottom: 15px; }
+        .btn-unfav { background: #dc3545; color: white; margin-bottom: 15px; }
+        .back { display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2 th:text="${item.title}">商品名稱</h2>
+    <hr>
+    <p class="price" th:text="${item.price} + ' 元'"></p>
+    <p><strong>商品編號:</strong> <span th:text="${item.itemId}"></span></p>
+    <p><strong>商品標籤:</strong> <span th:text="${item.tags}" style="color: #28a745; font-weight: bold;"></span></p>
+    <p><strong>賣家學號:</strong> <span th:text="${item.sellerId}"></span></p>
+    <p><strong>目前狀態:</strong> <span th:text="${item.status}" style="color: green; font-weight: bold;"></span></p>
+    
+    <div th:if="${session.loginUser == null}" style="background: #fff3cd; color: #856404; padding: 15px; border-radius: 4px; text-align: center;">
+        欲購買或收藏此商品，請先 <a href="/login" style="font-weight: bold;">前往登入</a>。
+    </div>
+
+    <div th:if="${session.loginUser != null && session.loginUser != 'admin'}">
+        <form th:if="${!@platformManager.isFavorite(session.loginUser, item.itemId)}" action="/favorites/add" method="POST">
+            <input type="hidden" name="itemId" th:value="${item.itemId}">
+            <button type="submit" class="btn btn-fav">加入我的最愛</button>
+        </form>
+        <form th:if="${@platformManager.isFavorite(session.loginUser, item.itemId)}" action="/favorites/remove" method="POST">
+            <input type="hidden" name="itemId" th:value="${item.itemId}">
+            <button type="submit" class="btn btn-unfav">已收藏 (點擊取消)</button>
+        </form>
+    </div>
+
+    <div th:if="${session.loginUser != null && item.status == '上架中' && session.loginUser != item.sellerId}">
+        <h3 style="margin-top: 20px; color: #28a745;">填寫面交意願單</h3>
+        <form action="/buy" method="POST">
+            <input type="hidden" name="itemId" th:value="${item.itemId}">
+            <div class="form-group">
+                <label>預期面交時間:</label>
+                <input type="text" placeholder="例如: 本週三中午 12:00" name="meetupTime" required>
+            </div>
+            <div class="form-group">
+                <label>預期面交地點:</label>
+                <input type="text" placeholder="例如: 逢甲大學正門口" name="meetupPlace" required>
+            </div>
+            <button type="submit" class="btn btn-success">確認下單並送出資訊</button>
+        </form>
+    </div>
+
+    <div th:if="${session.loginUser == item.sellerId}" style="background: #e2e3e5; color: #383d41; padding: 15px; border-radius: 4px; text-align: center; margin-top: 15px;">
+        這是您上架的商品。如欲追蹤狀態，請前往「我的商品」分頁。
+    </div>
+    
+    <a href="/items" class="back">返回商品列表</a>
+</div>
+
+</body>
+</html>

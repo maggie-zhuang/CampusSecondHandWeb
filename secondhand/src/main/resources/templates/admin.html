@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>校園二手物品販賣平台 - 後台管理</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; }
+        .navbar { background-color: #333; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+        .content { padding: 30px; }
+        .box { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #343a40; color: white; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        select { padding: 6px; border-radius: 4px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div style="color: white; font-size: 1.2em; font-weight: bold;">平台系統管理後台 (Admin)</div>
+    <div><a href="/items">返回前台首頁</a></div>
+</div>
+
+<div class="content">
+    <div class="box">
+        <h2>全站商品數據與狀態控制</h2>
+        <p style="color: #666;">管理員可以在此審查所有上架物件，並直接強制下架或修改狀態。</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>商品編號</th>
+                    <th>商品名稱</th>
+                    <th>價格</th>
+                    <th>賣家學號</th>
+                    <th>當前狀態</th>
+                    <th>後台強制操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${items}">
+                    <td th:text="${item.itemId}" style="font-weight: bold;"></td>
+                    <td th:text="${item.title}"></td>
+                    <td th:text="${item.price} + ' 元'"></td>
+                    <td th:text="${item.sellerId}"></td>
+                    <td>
+                        <span th:text="${item.status}" 
+                              th:style="${item.status == '上架中' ? 'color:green;font-weight:bold;' : (item.status == '已下單' ? 'color:orange;font-weight:bold;' : 'color:red;font-weight:bold;')}">
+                        </span>
+                    </td>
+                    <td>
+                        <form action="/admin/updateStatus" method="POST" style="display:inline;">
+                            <input type="hidden" name="itemId" th:value="${item.itemId}">
+                            <select name="newStatus" onchange="this.form.submit()">
+                                <option value="">-- 變更狀態 --</option>
+                                <option value="上架中">上架中</option>
+                                <option value="已下單">已下單</option>
+                                <option value="已售出">已售出</option>
+                                <option value="違規下架">違規下架</option>
+                            </select>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(items)}">
+                    <td colspan="6" style="text-align: center; color: #888;">目前系統無任何商品紀錄。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

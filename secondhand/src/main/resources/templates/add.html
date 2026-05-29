@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>校園二手物品販賣平台 - 上架商品</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; }
+        .navbar { background-color: #333; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+        .content { padding: 30px; display: flex; justify-content: center; }
+        .box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 500px; }
+        h2 { color: #333; margin-top: 0; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #555; }
+        .form-group input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 4px; }
+        .btn { background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 1em; }
+        .welcome-msg { background-color: #e2e3e5; padding: 10px; border-radius: 4px; margin-bottom: 20px; font-size: 0.9em; color: #383d41; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/items" style="font-size: 1.2em; font-weight: bold; margin: 0; background: none; padding: 0;">校園二手平台</a>
+    <div>
+        <a href="/items">瀏覽商品</a>
+        <a href="/add" th:if="${session.loginUser != null}">我要上架</a>
+        <a href="/myshop" th:if="${session.loginUser != null && session.loginUser != 'admin'}">我的商品</a>
+        <a href="/favorites" th:if="${session.loginUser != null && session.loginUser != 'admin'}">我的最愛</a>
+        <a href="/admin" th:if="${session.loginUser == 'admin'}">後台管理</a>
+        <a href="/login" th:if="${session.loginUser == null}" style="background: #007bff; padding: 8px 15px; border-radius: 4px;">登入</a>
+        <a href="/logout" th:if="${session.loginUser != null}" style="color: #ffc107;">登出 (<span th:text="${session.loginUser}"></span>)</a>
+    </div>
+</div>
+
+<div class="content">
+    <div class="box">
+        <h2>上架全新二手商品</h2>
+        <div class="welcome-msg">您好！目前登入學號為：<strong th:text="${session.loginUser}"></strong></div>
+
+        <form action="/add" method="POST">
+            <div class="form-group">
+                <label>商品名稱:</label>
+                <input type="text" name="title" placeholder="例如: 捷安特二手單車" required>
+            </div>
+            <div class="form-group">
+                <label>販售價格 (元):</label>
+                <input type="number" name="price" placeholder="例如: 500" required>
+            </div>
+            <div class="form-group">
+                <label>商品標籤 (Hashtag):</label>
+                <input type="text" name="tags" placeholder="例如: #文具#書#衣服 (請以 # 號分隔)">
+            </div>
+            <input type="hidden" name="sellerId" th:value="${session.loginUser}">
+            <button type="submit" class="btn">確認發布商品</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

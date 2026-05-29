@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>我的上架商品管理</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f6f9; }
+        .navbar { background-color: #333; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+        .content { padding: 30px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #6c757d; color: white; }
+        .btn-info { background: #17a2b8; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/items" style="color: white; font-size: 1.2em; font-weight: bold;">校園二手平台</a>
+    <div>
+        <a href="/items">返回首頁</a>
+        <a href="/favorites">我的最愛</a>
+    </div>
+</div>
+
+<div class="content">
+    <h2>我上架的商品管理清單</h2>
+    <p>您可以在此追蹤您的商品是否有同學下單購買。</p>
+    <table>
+        <thead>
+            <tr>
+                <th>商品編號</th>
+                <th>商品名稱</th>
+                <th>價格</th>
+                <th>目前狀態</th>
+                <th>面交資訊審查</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${items}">
+                <td th:text="${item.itemId}"></td>
+                <td th:text="${item.title}"></td>
+                <td th:text="${item.price} + ' 元'"></td>
+                <td th:text="${item.status}" th:style="${item.status == '上架中' ? 'color:green;font-weight:bold;' : 'color:orange;font-weight:bold;'}"></td>
+                <td>
+                    <a th:if="${item.status == '已下單'}" th:href="'/myshop/order/' + ${item.itemId}" class="btn-info">查看面交單</a>
+                    <span th:if="${item.status == '上架中'}" style="color: #aaa;">暫無下單</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(items)}">
+                <td colspan="5" style="text-align: center; color: #888;">您目前沒有上架任何商品。</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
